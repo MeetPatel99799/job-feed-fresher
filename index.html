@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fresher-friendly jobs, newest first. Filter by city and search by role or company.">
+  <title>Fresher Job Feed</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Fresher Job Feed</h1>
+        <p>Posts open to 0-1 years of experience, newest first.</p>
+      </section>
+      <form class="filters" role="search" onsubmit="return false">
+        <div class="field">
+          <label for="search">Search role or company</label>
+          <input id="search" type="search" placeholder="e.g. analyst, Acme" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="city-trigger">City</label>
+          <div class="city-picker" id="city-picker">
+            <button id="city-trigger" class="city-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="city-options">
+              <span id="city-value">Loading cities...</span>
+              <span class="city-chevron" aria-hidden="true"></span>
+            </button>
+            <ul id="city-options" class="city-options" role="listbox" aria-label="Cities" hidden></ul>
+          </div>
+          <input id="city" type="hidden" value="">
+        </div>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="count" class="count" aria-live="polite">Loading jobs...</p>
+    <ul id="grid" class="grid" aria-busy="true"></ul>
+    <p id="empty" class="empty" role="status" hidden></p>
+  </main>
+  <footer class="foot wrap">A better first step.</footer>
+</body>
+</html>
